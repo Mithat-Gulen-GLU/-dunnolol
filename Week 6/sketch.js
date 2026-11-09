@@ -132,14 +132,14 @@ function updateStats() {
 
 function preload() { // necessary for pet state images
   // pet states
-  imagesPet[0] = loadImage("img/pet.png"); // Pet is alive
-  imagesPet[1] = loadImage("img/petDead.png"); // pet is dead
+  imagesPet[0] = loadImage("essentials/assets/fotos/img/pet.png"); // Pet is alive
+  imagesPet[1] = loadImage("essentials/assets/fotos/img/petDead.png"); // pet is dead
 
   // Shop Items
-  itemsShop[0] = loadImage("img/shopItems/shopItemOneSoap.png"); // item 1, cleans pet
-  itemsShop[1] = loadImage("img/shopItems/shopItemTwoDawgbone.png"); // item 2, plays games with pet
-  itemsShop[2] = loadImage("img/shopItems/shopItemThreeTwinkleTheLittleStar.png") // item 3, makes pet fall asleep
-  itemsShop[3] = loadImage("img/shopItems/ShopItemFourHanSoloStone.png") // item 4, makes pet immune to hunger
+  itemsShop[0] = loadImage("essentials/assets/fotos/img/shopItems/shopItemOneSoap.png"); // item 1, cleans pet
+  itemsShop[1] = loadImage("essentials/assets/fotos/img/shopItems/shopItemTwoDawgbone.png"); // item 2, plays games with pet
+  itemsShop[2] = loadImage("essentials/assets/fotos/img/shopItems/shopItemThreeTwinkleTheLittleStar.png") // item 3, makes pet fall asleep
+  itemsShop[3] = loadImage("essentials/assets/fotos/img/shopItems/ShopItemFourHanSoloStone.png") // item 4, makes pet immune to hunger
 }
 
 function shop() { // shop function, necessary for the shop button
@@ -173,7 +173,7 @@ function shop() { // shop function, necessary for the shop button
 // STEP 2: BASED ON MOUSE INPUT, I CAN INCREASE THE STATS IN AN ARRAY/DATA OBJECT CALLED "shopItemCounter"
 // STEP 3: I CAN THEN UPDATE THE STATS WITHIN THE ITEM BAR AT THE BOTTOM OF THE SCREEN
 
-// I WANT TO GIVE HUNGER IMMUNITY IF JABBA EATS HAN SOLO STONE, HAN SOLO STONE IS A SHOP ITEM THAT IS BOUGHT WITH 100 GOLD
+// I WANT TO GIVE HUNGER IMMUNITY IF JABBA EATS HAN SOLO STONE, HAN SOLO STONE IS A SHOP ITEM THAT IS BOUGHT WITH 1000 GOLD
 
 // SETUP
 // getItem and storeItem

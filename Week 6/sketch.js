@@ -1,11 +1,10 @@
 // ARRAYS, DATA-OBJECTS & VARIABLES
-// let radiance = 0;
 let imagesPet = []; // necessary for pet states
 let itemsShop = []; // necessary for shop items
 let width = 100; // necessary for stat bars
 let shopVisible  = false; // necessary for shop loop
 let timeElapsed = 0; // necessary for time calculation
-let money = 0; // necessary for money gain and shop loop
+let money = 0; // necessary for money gain and shop loop, BUG-DS
 const maxStats = 100; // cap for stat bars
 
 let stats = {
@@ -27,14 +26,14 @@ function setup() {
 
   background("gray")
 
-  let shopButton = createButton("Shop"); // shop button, opens up the show when clicked
+  let shopButton = createButton("Shop"); // shop button, opens up the shop when clicked
   shopButton.position(700, 20);
   shopButton.mousePressed(shop);
   shopButton.style("background-color", "gold");
-  // shopButton.show();
-  // shopButton.hide();
 
   frameRate(30);
+
+  stats = getItem("stats"); // local storage
 }
 
 function draw() {
@@ -48,7 +47,7 @@ function draw() {
 
   timeElapsed += deltaTime; // time calculation
   if (timeElapsed >= 10000 && stats[key] != 0) { // time calculation and code triggering based on any of the stat bars hitting 0
-    money += 10; // money gain
+    money += 10; // money gain, BUG-DS
     timeElapsed = 0; // resetting time calculation
   }
 
@@ -68,7 +67,7 @@ function draw() {
   push();
   textSize(24);
   text("Items:", 20, 380); // shows items on the item bar
-  text("Money:" + money, 120, 380); // shows amount of money
+  text("Money:" + money, 120, 380); // shows amount of money, BUG-DS
   fill("gold");
   rect(0, 400, 800, 200); // item bar (bottom of the screen)
   pop();
@@ -84,6 +83,8 @@ function draw() {
   text("0x", 520, 530); // shows the ammount of item 3 you have
   text("0x", 670, 530); // shows the ammount of item 4 you have
   pop();
+
+  saveStats(); // local storage
 }
 
 // FUNCTIONS
@@ -100,6 +101,7 @@ function mousePressed() {
 }
 
 function updateStats() {  
+  console.log(stats);
   for (let i = 0; i < Object.keys(stats).length; i++) {
     let key = Object.keys(stats)[i];
     stats[key] -= decreases[key] * deltaTime / 1000; // decreases stats with the passage of time, "key" refers to the entire list of elements within the data object of stats
@@ -124,8 +126,8 @@ function updateStats() {
     pop();
 
     if (stats[key] == 0) {
-      text("Jabba is dead bro...", 300, 175); // shows the image where the pet is dead depending on any stats being equal to 0 with a death message
-      image(imagesPet[1], 300, 200, 100, 100);
+      text("Jabba is dead bro...", 300, 175); // shows death message
+      image(imagesPet[1], 300, 200, 100, 100); // shows deathscreen
     }
   }
 }
@@ -160,13 +162,17 @@ function shop() { // shop function, necessary for the shop button
   //  }
 }
 
+function saveStats() { // local storage
+  storeItem("stats", stats);
+}
+
 // BUGFIXING
-// MONEY IS GIVEN IF EVEN ONE BAR IS NOT ZERO, I WANT IT TO STOP BASED ON DEATH SCREEN = DESIGN CHOICE
+// MONEY IS GIVEN IF EVEN ONE BAR IS FILLED, I WANT IT TO STOP BASED ON DEATH SCREEN = BUG-DS
 // SHOP BUTTON  TRIGGERS FEEDING PET CODE = BUG-SPF-1
 // CLICKS DON'T ALWAYS REGISTER = BUG-CR-1 // FIXED
 
 // BRAINSTORMING
-// I HAVE TO ADD LOCAL STORAGE
+// I WANT TO EXTEND THE LOCAL STORAGE TO ITEM COUNTS AT THE ITEM BAR
 
 // I WANT TO MAKE IT SO THAT HOVERING OVER SHOP ITEMS SHOWS THEIR DESCRIPTION:
 // STEP 1: I CAN BUTTONIZE MY RECTANGLES WITH AABB CHECKS

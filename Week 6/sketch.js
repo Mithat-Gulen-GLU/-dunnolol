@@ -152,7 +152,7 @@ function preload() { // necessary for pet state images
   // pet states
   imagesPet[0] = loadImage("essentials/assets/fotos/img/pet.png"); // Pet is alive
   imagesPet[1] = loadImage("essentials/assets/fotos/img/petDead.png"); // pet is dead
-  imagesPet[3] = loadImage("essentials/assets/fotos/img/sleepAnimation.png");
+  imagesPet[3] = loadImage("essentials/assets/fotos/img/petSleep.png"); // pet is asleep
 
   // Shop Items
   itemsShop[0] = loadImage("essentials/assets/fotos/img/shopItems/shopItemOneSoap.png"); // item 1, cleans pet

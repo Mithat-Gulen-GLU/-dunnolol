@@ -5,6 +5,7 @@ let width = 100; // necessary for stat bars
 let shopVisible  = false; // necessary for shop loop
 let timeElapsed = 0; // necessary for time calculation
 let money = 0; // necessary for money gain and shop loop, BUG-DS
+let aabb = [500, 0, 40, 50, 50,];
 const maxStats = 100; // cap for stat bars
 
 let stats = {
@@ -21,6 +22,10 @@ let decreases = { // sets the amount by which stats decrease with the passage of
   hunger: 1,
 }
 
+
+
+
+
 function setup() {
   createCanvas(800, 600);
 
@@ -35,6 +40,10 @@ function setup() {
 
   stats = getItem("stats"); // local storage
 }
+
+
+
+
 
 function draw() {
   background(220);
@@ -85,7 +94,14 @@ function draw() {
   pop();
 
   saveStats(); // local storage
+
+  // testbox
+  rect(750, 0, 50, 50);
 }
+
+
+
+
 
 // FUNCTIONS
 function mousePressed() {
@@ -136,6 +152,7 @@ function preload() { // necessary for pet state images
   // pet states
   imagesPet[0] = loadImage("essentials/assets/fotos/img/pet.png"); // Pet is alive
   imagesPet[1] = loadImage("essentials/assets/fotos/img/petDead.png"); // pet is dead
+  imagesPet[3] = loadImage("essentials/assets/fotos/img/sleepAnimation.png");
 
   // Shop Items
   itemsShop[0] = loadImage("essentials/assets/fotos/img/shopItems/shopItemOneSoap.png"); // item 1, cleans pet

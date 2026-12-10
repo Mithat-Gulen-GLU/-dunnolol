@@ -5,7 +5,7 @@ let width = 100; // necessary for stat bars
 let shopVisible  = false; // necessary for shop loop
 let timeElapsed = 0; // necessary for time calculation
 let money = 0; // necessary for money gain and shop loop, BUG-DS
-let aabb = [500, 0, 40, 50, 50,];
+let aabb = [500, 40, 50, 50,];
 const maxStats = 100; // cap for stat bars
 
 let stats = {
@@ -71,6 +71,102 @@ function draw() {
     image(itemsShop[1], 560, 40, 50, 50); // item 2: dawgbone
     image(itemsShop[2], 620, 40, 50, 50); // item 3: twinkle, the little star
     image(itemsShop[3], 680, 40, 50, 50); // item 4: han solo stone
+
+    // AABB CHECKS
+
+    if ( // soap, item 1
+      mouseX > aabb[0] && mouseX < aabb[0] + aabb[2] &&
+      mouseY > aabb[1] && mouseY < aabb[1] + aabb[3]
+       ) {
+        push();
+        textSize(24);
+        rect(600, 100, 200, 300);
+        text("Soap", 675, 150);
+        pop();
+
+        push()
+        textSize(16);
+        text("Cleans Jabba, but", 625, 200);
+        text("Jabba dislikes showers", 625, 225);
+        pop();
+
+        push();
+        textSize(24);
+        text("Price: 20 Gold", 625, 300);
+        pop();
+    }
+  
+    if ( // dawgbone, item 2
+      mouseX > aabb[0] + 60 && mouseX < aabb[0] + 60 + aabb[2] && // we increase the boundary box specifications by 60 each new 
+      mouseY > aabb[1] && mouseY < aabb[1] + aabb[3]              // time, because that is the distance between each one of our
+       ) {                                                        // portrayed shop items
+        push();
+        textSize(24);                                 
+        rect(600, 100, 200, 300);
+        text("Dawgbone", 650, 150);
+        pop();
+
+        push()
+        textSize(16);
+        text("Jabba loves playing", 625, 200);
+        text("with the Dawgbone,", 625, 225);
+        text("but he gets tired once", 625, 250);
+        text("he does", 625, 275);
+        pop();
+
+        push();
+        textSize(24);
+        text("price: 20 gold", 625, 325);
+        pop();
+    }
+
+    if ( // twinkle, the little star, item 3
+      mouseX > aabb[0] + 120 && mouseX < aabb[0] + 120 + aabb[2] &&
+      mouseY > aabb[1] && mouseY < aabb[1] + aabb[3]
+       ) {
+        push();
+        textSize(24);
+        rect(600, 100, 200, 300);
+        text("Twinkle,", 660, 150);
+        text("The Little Star", 625, 175)
+        pop();
+
+        push()
+        textSize(16);
+        text("Twinkle helps Jabba", 625, 200);
+        text("fall asleep, but Jabba", 625, 225);
+        text("gets hungry once he", 625, 250);
+        text("does", 625, 275);
+        pop();
+
+        push();
+        textSize(24);
+        text("Price: 80 Gold", 625, 325);
+        pop();
+    }
+
+    if ( // han solo stone, item 4
+      mouseX > aabb[0] + 180 && mouseX < aabb[0] + 180 + aabb[2] &&
+      mouseY > aabb[1] && mouseY < aabb[1] + aabb[3]
+       ) {
+        push();
+        textSize(24);
+        rect(600, 100, 200, 300);
+        text("Han Solo", 650, 150);
+        text("Stone", 665, 175);
+        pop();
+
+        push()
+        textSize(16);
+        text("???", 625, 200);
+        pop();
+
+        push();
+        textSize(24);
+        text("Price: 1000", 625, 300);
+        text("gold", 625, 325);
+        pop();
+    }
   }
 
   push();
@@ -95,8 +191,15 @@ function draw() {
 
   saveStats(); // local storage
 
-  // testbox
-  rect(750, 0, 50, 50);
+  // testbox for aabb checks = success
+  // if (                         // if the mouse hovers over the boundary box specified below...
+  //   mouseX > aabb[0] && mouseX < aabb[0] + aabb[2] && // specifications for the boundary box
+  //   mouseY > aabb[1] && mouseY < aabb[1] + aabb[3]    // specifications for hte boundary box
+  //    ) {
+  //     a // do this...
+  // } else {                     // if not...
+  //   z // do this instead
+  // }
 }
 
 
@@ -116,8 +219,7 @@ function mousePressed() {
   }
 }
 
-function updateStats() {  
-  console.log(stats);
+function updateStats() {
   for (let i = 0; i < Object.keys(stats).length; i++) {
     let key = Object.keys(stats)[i];
     stats[key] -= decreases[key] * deltaTime / 1000; // decreases stats with the passage of time, "key" refers to the entire list of elements within the data object of stats
@@ -183,10 +285,14 @@ function saveStats() { // local storage
   storeItem("stats", stats);
 }
 
+
+
 // BUGFIXING
 // MONEY IS GIVEN IF EVEN ONE BAR IS FILLED, I WANT IT TO STOP BASED ON DEATH SCREEN = BUG-DS
 // SHOP BUTTON  TRIGGERS FEEDING PET CODE = BUG-SPF-1
 // CLICKS DON'T ALWAYS REGISTER = BUG-CR-1 // FIXED
+
+
 
 // BRAINSTORMING
 // I WANT TO EXTEND THE LOCAL STORAGE TO ITEM COUNTS AT THE ITEM BAR
@@ -209,3 +315,15 @@ function saveStats() { // local storage
 
 // DRAW
 // storeItem("honger", honger);
+
+
+
+// testbox for aabb checks = success
+  // if (                         // if the mouse hovers over the boundary box specified below...
+  //   mouseX > aabb[0] && mouseX < aabb[0] + aabb[2] && // specifications for the boundary box
+  //   mouseY > aabb[1] && mouseY < aabb[1] + aabb[3]    // specifications for hte boundary box
+  //    ) {
+  //     a // do this...
+  // } else {                     // if not...
+  //   z // do this instead
+  // }

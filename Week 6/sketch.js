@@ -208,7 +208,7 @@ function draw() {
 
 // FUNCTIONS
 function mousePressed() {
-  if (mouseButton == LEFT) {
+  if (mouseButton == LEFT && shopButtonPressedOnce != true) {
     for (let i = 0; i < Object.keys(stats).length; i++) { // increases stats by 5 per mouse click, used to keep the pet alive
       let key = Object.keys(stats)[i];
       stats[key] += 5;
@@ -216,6 +216,8 @@ function mousePressed() {
         stats[key] = maxStats; // makes it so that stats cannot exceed the 100/100 stat cap
       }
     }
+
+    // clickCount = clickCount + 1;
   }
 }
 

@@ -7,6 +7,7 @@ let timeElapsed = 0; // necessary for time calculation
 let money = 0; // necessary for money gain and shop loop, BUG-DS
 let aabb = [500, 40, 50, 50,];
 const maxStats = 100; // cap for stat bars
+let itemCounter = [0, 0, 0, 0];
 
 let stats = {
   health: maxStats,       // stats
@@ -94,6 +95,11 @@ function draw() {
         textSize(24);
         text("Price: 20 Gold", 625, 300);
         pop();
+
+        if (mouseButton == LEFT && money >= 20) {
+          itemCounter[0] + 1;
+          money - 20;
+        }
     }
   
     if ( // dawgbone, item 2
@@ -116,7 +122,7 @@ function draw() {
 
         push();
         textSize(24);
-        text("price: 20 gold", 625, 325);
+        text("price: 40 gold", 625, 325);
         pop();
     }
 
@@ -183,7 +189,7 @@ function draw() {
   image(itemsShop[1], 300, 500, 50, 50);
   image(itemsShop[2], 450, 500, 50, 50);
   image(itemsShop[3], 600, 500, 50, 50);
-  text("0x", 220, 530); // shows the ammount of item 1 you have
+  text(itemCounter[0] + "x", 220, 530); // shows the ammount of item 1 you have
   text("0x", 370, 530); // shows the ammount of item 2 you have
   text("0x", 520, 530); // shows the ammount of item 3 you have
   text("0x", 670, 530); // shows the ammount of item 4 you have
@@ -208,7 +214,7 @@ function draw() {
 
 // FUNCTIONS
 function mousePressed() {
-  if (mouseButton == LEFT && shopButtonPressedOnce != true) {
+  if (mouseButton == LEFT) {
     for (let i = 0; i < Object.keys(stats).length; i++) { // increases stats by 5 per mouse click, used to keep the pet alive
       let key = Object.keys(stats)[i];
       stats[key] += 5;
@@ -272,8 +278,6 @@ function shop() { // shop function, necessary for the shop button
     shopVisible = true;
    }
 
-  //  if (mouse hovers over a shop item) {
-  //    show item description
   //  } else if (mouse hovers over a shop item && clicks) {
   //    purchase the shop item (shop item counter +1)
   //  }
